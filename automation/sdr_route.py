@@ -3,10 +3,10 @@
 
 Every report that goes out should put the lead in touch with the SDR who
 covers their category, so the email carries one extra paragraph introducing
-them and the approve handler (n8n) copies them in. The split is Luke's, 22 Oct
-2026: Rachel takes fashion, retail, personal care, sports, financial services
-and public services or internet apps; Cody takes food and drink, automotive,
-toys, consumer electronics, media and entertainment, and leisure and travel.
+them and the approve handler (n8n) copies them in. The split was Luke's, 22 Oct
+2026, with Rachel and Cody taking six sectors each. Cody is leaving GEEIQ
+(Luke, 2 Dec 2026), so every sector now routes to Rachel. The sector lookup stays:
+the Slack draft still shows it, and a new SDR only needs entries here.
 
 The sector comes from one short Claude call on the brand name and the lead's
 email domain (the domain separates Yale the lock maker from Yale the
@@ -25,8 +25,6 @@ import urllib.request
 SDRS = {
     "rachel": {"name": "Rachel", "full_name": "Rachel Ozsanlav-Harris",
                "email": "rachel@geeiq.com"},
-    "cody": {"name": "Cody", "full_name": "Cody Gray",
-             "email": "cody@geeiq.com"},
 }
 
 SECTORS = {
@@ -36,12 +34,12 @@ SECTORS = {
     "Sports": "rachel",
     "Financial Services": "rachel",
     "Public Services / Internet apps": "rachel",
-    "Food & Drink": "cody",
-    "Automotive": "cody",
-    "Toys & Collectables": "cody",
-    "Consumer Electronics": "cody",
-    "Media & Entertainment": "cody",
-    "Leisure, Travel & Tourism": "cody",
+    "Food & Drink": "rachel",
+    "Automotive": "rachel",
+    "Toys & Collectables": "rachel",
+    "Consumer Electronics": "rachel",
+    "Media & Entertainment": "rachel",
+    "Leisure, Travel & Tourism": "rachel",
 }
 
 SYSTEM = (

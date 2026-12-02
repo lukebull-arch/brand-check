@@ -273,12 +273,11 @@ every delivery email (since 22 Oct 2026). A report sent by hand, such as a
 bespoke build or a corrected CI draft, follows the same rule, so the lead
 gets the same route to a full walkthrough whichever way the report arrives.
 
-Pick the SDR by the brand's sector:
+Cody Gray is leaving GEEIQ (Luke, 2 Dec 2026), so every sector now goes to one SDR:
 
 | SDR | Sectors |
 |---|---|
-| Rachel Ozsanlav-Harris, rachel@geeiq.com | Fashion & Apparel, Retail, Personal Care & Cosmetics, Sports, Financial Services, Public Services / Internet apps |
-| Cody Gray, cody@geeiq.com | Food & Drink, Automotive, Toys & Collectables, Consumer Electronics, Media & Entertainment, Leisure, Travel & Tourism |
+| Rachel Ozsanlav-Harris, rachel@geeiq.com | All twelve: Fashion & Apparel, Retail, Personal Care & Cosmetics, Sports, Financial Services, Public Services / Internet apps, Food & Drink, Automotive, Toys & Collectables, Consumer Electronics, Media & Entertainment, Leisure, Travel & Tourism |
 
 When the sector is unclear, run the same classifier the automation uses:
 `python3 automation/sdr_route.py in the brand-check repo "BRAND" --email lead@domain`

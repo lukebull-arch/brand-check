@@ -189,7 +189,7 @@ def cc_note(r):
     if not r["sdr"]:
         return (f":rotating_light: *No SDR will be copied in:* the sector lookup failed "
                 f"({r['error']}). The email goes without a CC or an introduction. "
-                "Forward it to Rachel or Cody after sending.")
+                "Forward it to Rachel after sending.")
     s = r["sdr"]
     line = f":busts_in_silhouette: *{s['full_name']}* ({s['email']}), sector {r['sector']}"
     if r["fit"] == "closest":

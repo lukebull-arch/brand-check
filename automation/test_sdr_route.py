@@ -21,17 +21,11 @@ def check(name, got, want):
         print(f"FAIL {name}\n  got:  {got!r}\n  want: {want!r}")
 
 
-# Luke's split, 22 Oct 2026: six sectors each
-rachel = sorted(s for s, k in sdr_route.SECTORS.items() if k == "rachel")
-cody = sorted(s for s, k in sdr_route.SECTORS.items() if k == "cody")
-check("rachel sectors", rachel, sorted([
-    "Fashion & Apparel", "Retail", "Personal Care & Cosmetics", "Sports",
-    "Financial Services", "Public Services / Internet apps"]))
-check("cody sectors", cody, sorted([
-    "Food & Drink", "Automotive", "Toys & Collectables", "Consumer Electronics",
-    "Media & Entertainment", "Leisure, Travel & Tourism"]))
+# Cody is leaving (Luke, 2 Dec 2026): all twelve sectors route to Rachel
+check("all sectors rachel", sorted(set(sdr_route.SECTORS.values())), ["rachel"])
+check("twelve sectors", len(sdr_route.SECTORS), 12)
+check("only rachel", sorted(sdr_route.SDRS), ["rachel"])
 check("rachel email", sdr_route.SDRS["rachel"]["email"], "rachel@geeiq.com")
-check("cody email", sdr_route.SDRS["cody"]["email"], "cody@geeiq.com")
 
 # Reply parsing: exact, drifted case and spacing, prose around the JSON
 check("parse exact", sdr_route.parse('{"sector": "Food & Drink", "fit": "direct", "why": "pizza chain"}'),
@@ -60,12 +54,12 @@ draft = ("Subject: Your GEEIQ brand check: KFC\n\n"
          "Thanks for asking us to look at KFC.\n\n"
          "If you would like a walkthrough, reply to this email and I will set up 20 minutes.\n\n"
          "[analyst name], GEEIQ")
-out = sdr_route.add_cc_line(draft, "Cody")
-para = sdr_route.cc_paragraph("Cody")
+out = sdr_route.add_cc_line(draft, "Rachel")
+para = sdr_route.cc_paragraph("Rachel")
 check("cc above sign-off", out.endswith(f"I will set up 20 minutes.\n\n{para}\n\n[analyst name], GEEIQ"), True)
 check("cc once", out.count(para), 1)
 check("subject kept", out.startswith("Subject: Your GEEIQ brand check: KFC\n\n"), True)
-check("names the sdr", "my colleague Cody," in para, True)
+check("names the sdr", "my colleague Rachel," in para, True)
 check("no em dash", "—" in para or "–" in para, False)
 
 # Sign-off with trailing blank lines, and a draft with no sign-off at all
